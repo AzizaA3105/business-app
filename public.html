@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>Biz ShoutOut - Businesses</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: linear-gradient(to bottom, black, red, grey);
+      color: #fff;
+    }
+
+    h1, h2, h3 {
+      color: #ffcccb;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    nav {
+      text-align: center;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, red, grey, black);
+      padding: 10px 0;
+      border-radius: 6px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav a.active {
+      text-decoration: underline;
+    }
+
+    .section {
+      max-width: 900px;
+      margin: 18px auto;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid #bdbdbd;
+      border-radius: 8px;
+      padding: 25px;
+    }
+
+    .add-business-btn {
+      display: block; /* Changed to block for full width in parent */
+      width: fit-content; /* Adjust width to content */
+      margin: 10px auto;
+      padding: 8px 12px;
+      background: #e61811;
+      color: #fff;
+      text-decoration: none; /* Keep for original span behavior, though not needed for button */
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      border: none; /* Add border:none for button element */
+      font-size: 1em; /* Ensure text size is readable */
+    }
+
+    .admin-form {
+      max-width: 600px;
+      margin: 10px auto;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .admin-form input,
+    .admin-form textarea,
+    .admin-form select {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      box-sizing: border-box;
+      background: #222;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 4px;
+    }
+
+    .admin-form button {
+      padding: 10px 14px;
+      margin-top: 8px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .business-list {
+      list-style: none;
+      padding: 0;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .business-card {
+      border: 1px solid #0f0c0c;
+      background: rgba(245, 239, 239, 0.85);
+      padding: 10px;
+      border-radius: 6px;
+      margin: 8px 0;
+      transition: background-color 0.3s ease; /* Smooth transition for highlight */
+    }
+
+    .business-card.highlight {
+      background-color: #ffe0b2; /* Light orange for highlight */
+    }
+
+    .business-name {
+      font-weight: bold;
+      font-size: 16px;
+      color: #e61717;
+    }
+
+    .business-category { /* Added styling for category */
+      color: #333;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .business-location {
+      color: #e61717;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .business-products { /* Added styling for productService */
+      margin-top: 5px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .business-description {
+      margin-top: 5px;
+      font-style: italic;
+      color: #141313;
+    }
+
+    .business-contact a {
+      color: #0f0f0f;
+      text-decoration: none;
+    }
+
+    .business-contact a:hover {
+      text-decoration: underline;
+    }
+
+    #categoryButtons {
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    #categoryButtons button {
+      margin: 0 5px 5px 0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #ffcccb;
+      background: transparent;
+      color: #ffcccb;
+      cursor: pointer;
+      font-size: 0.9em; /* Adjust button text size */
+    }
+
+    #categoryButtons button.active {
+      background: #ffcccb;
+      color: #000;
+    }
+
+    .access-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(245, 250, 237, 0.973);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .access-modal {
+      background: rgba(0, 0, 0, 0.9);
+      color: #f1eded;
+      padding: 16px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 360px;
+      box-shadow: 0 10px 30px rgba(253, 252, 252, 0.25);
+    }
+
+    .access-modal input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: 1px solid #555;
+      background: #222;
+      color: #fff;
+    }
+
+    .access-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    .access-actions button {
+      padding: 8px 12px;
+      background: #ff1100;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .access-actions button:first-child {
+      background: #6c757d;
+    }
+
+    .no-businesses-message {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 1.2em;
+        color: #070707;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="public.html">Businesses</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="how-it-works.html">How it works</a>
+  <a href="our-mission.html">Our Mission</a>
+  <a href="disclaimer.html">Disclaimer</a>
+</nav>
+
+<a id="top"></a>
+<h1>Biz ShoutOut - Businesses</h1>
+
+<!-- Category filter buttons -->
+<div id="categoryButtons"></div>
+
+<div class="section text-center">
+  <button class="add-business-btn" id="showFormBtn">+ Add Your Business</button>
+</div>
+
+<!-- Access Modal -->
+<div class="access-backdrop" id="accessBackdrop">
+  <div class="access-modal">
+    <h3>Enter Access Code</h3>
+    <p>After a once-off payment of R150, you'll receive a code. Enter it to add your business.</p>
+    <input id="accessCodeInput" type="password" placeholder="Access code" />
+    <div class="access-actions">
+      <button id="cancelAccessBtn">Cancel</button>
+      <button id="confirmAccessBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Business form -->
+<div class="admin-form section" id="adminForm">
+  <h2>Add Your Business</h2>
+  <p>All businesses are welcome — enter a contact number and a short description.</p>
+
+  <input type="text" id="businessName" placeholder="Business Name" required>
+  <input type="text" id="contactInfo" placeholder="Contact Info (phone number)" required>
+  <select id="category" required>
+    <option value="">Select Category</option>
+    <option value="Hairdresser/Barber">Hairdresser/Barber</option>
+    <option value="Hair Stylist">Hair Stylist</option>
+    <option value="Restaurant">Restaurant</option>
+    <option value="Retail">Retail</option>
+    <option value="Healthcare">Healthcare</option>
+    <option value="Education">Education</option>
+    <option value="Technology">Technology</option>
+    <option value="Accessories">Accessories</option>
+    <option value="Food">Food</option>
+    <option value="Clothing">Clothing</option>
+    <option value="Cleaning products">Cleaning products</option>
+    <option value="Mechanic">Mechanic</option>
+    <option value="Car Sales">Car Sales</option>
+    <option value="Gym">Gym</option>
+    <option value="Beauty & Makeup">Beauty & Makeup</option>
+    <option value="Other">Other</option>
+    <option value="Pet food & Supplies">Pet food & Supplies</option>
+  </select>
+  <input type="text" id="location" placeholder="City or Town (e.g., Johannesburg, Umlazi)">
+  <textarea id="productService" placeholder="List all products or services you offer (comma separated, e.g., Cakes, Drinks, Cleaning Services)" required></textarea>
+  <textarea id="description" placeholder="Business Description (short)"></textarea>
+  <button id="addBusinessBtn">Submit Business</button>
+  <button id="cancelEditBtn" style="display:none; margin-left:8px; background:#6c757d;">Cancel</button>
+</div>
+
+<ul class="business-list section" id="businessContainer"></ul>
+
+<script>
+  const showFormBtn = document.getElementById('showFormBtn');
+  const adminForm = document.getElementById('adminForm');
+  const addBtn = document.getElementById('addBusinessBtn');
+  const container = document.getElementById('businessContainer');
+  const categoryButtonsDiv = document.getElementById('categoryButtons');
+  const accessBackdrop = document.getElementById('accessBackdrop');
+  const accessCodeInput = document.getElementById('accessCodeInput');
+  const confirmAccessBtn = document.getElementById('confirmAccessBtn');
+  const cancelAccessBtn = document.getElementById('cancelAccessBtn');
+  const cancelEditBtn = document.getElementById('cancelEditBtn');
+
+  const businessNameInput = document.getElementById('businessName');
+  const contactInfoInput = document.getElementById('contactInfo');
+  const categorySelect = document.getElementById('category');
+  const locationInput = document.getElementById('location');
+  const productServiceInput = document.getElementById('productService');
+  const descriptionInput = document.getElementById('description');
+
+  const categories = ["All", "Hairdresser/Barber", "Hair Stylist", "Restaurant", "Retail", "Healthcare", "Education", "Technology", "Accessories", "Food", "Clothing", "Cleaning products", "Mechanic", "Car Sales", "Gym", "Beauty & Makeup", "Pet food & Supplies", "Other"];
+  let activeCategory = "All";
+  
+  const ADD_CODE = 'BIZADD2025';
+  const ADMIN_CODE = 'BIZHUB2025'; 
+  let adminMode = false; 
+  let currentEditingIndex = null; 
+
+  // Add backup storage functions
+  function backupToSessionStorage() {
+    const businesses = JSON.parse(localStorage.getItem('businesses')) || [];
+    sessionStorage.setItem('businesses_backup', JSON.stringify(businesses));
+  }
+
+  function restoreFromBackup() {
+    const backup = sessionStorage.getItem('businesses_backup');
+    if (backup && !localStorage.getItem('businesses')) {
+      localStorage.setItem('businesses', backup);
+      console.log('Restored businesses from backup');
+    }
+  }
+
+  function checkStorageHealth() {
+    const businesses = JSON.parse(localStorage.getItem('businesses')) || [];
+    console.log('Storage Health Check:');
+    console.log('- Total businesses:', businesses.length);
+    console.log('- Businesses data:', businesses);
+    console.log('- localStorage length:', localStorage.length);
+    
+    const dataSize = JSON.stringify(localStorage).length;
+    console.log('- Approximate storage used:', dataSize, 'bytes');
+    
+    return businesses;
+  }
+
+  function clearForm() {
+    businessNameInput.value = '';
+    contactInfoInput.value = '';
+    categorySelect.value = '';
+    locationInput.value = '';
+    productServiceInput.value = '';
+    descriptionInput.value = '';
+    addBtn.textContent = 'Submit Business';
+    cancelEditBtn.style.display = 'none';
+    currentEditingIndex = null;
+  }
+
+  categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.textContent = cat;
+    btn.addEventListener('click', () => {
+      activeCategory = cat;
+      displayBusinesses(cat);
+      highlightActiveButton();
+    });
+    categoryButtonsDiv.appendChild(btn);
+  });
+
+  function highlightActiveButton() {
+    Array.from(categoryButtonsDiv.children).forEach(btn => {
+      if (btn.textContent === activeCategory) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  function openAccessModal() { accessBackdrop.style.display = 'flex'; accessCodeInput.value = ''; accessCodeInput.focus(); }
+  function closeAccessModal() { accessBackdrop.style.display = 'none'; }
+
+  showFormBtn.addEventListener('click', () => {
+    adminForm.style.display = 'none';
+    openAccessModal();
+  });
+
+  cancelAccessBtn.addEventListener('click', () => closeAccessModal());
+
+  confirmAccessBtn.addEventListener('click', () => {
+    const code = (accessCodeInput.value || '').trim();
+    if (code) {
+      const normalized = code.toLowerCase();
+      if (normalized === ADMIN_CODE.toLowerCase()) {
+        adminMode = true; 
+        closeAccessModal();
+        adminForm.style.display = 'block';
+        displayBusinesses(activeCategory);
+        clearForm(); 
+        return;
+      }
+      if (normalized === ADD_CODE.toLowerCase()) {
+        adminMode = false; 
+        closeAccessModal();
+        adminForm.style.display = 'block';
+        displayBusinesses(activeCategory);
+        clearForm(); 
+        return;
+      }
+    }
+    alert('Invalid access code.');
+  });
+
+  addBtn.addEventListener('click', () => {
+    const name = businessNameInput.value.trim();
+    const contact = contactInfoInput.value.trim();
+    const category = categorySelect.value;
+    const location = locationInput.value.trim();
+    const productService = productServiceInput.value.trim(); 
+    const description = descriptionInput.value.trim();
+
+    if (!name || !contact || !category || !productService) { 
+      alert('Please fill in business name, contact, category, and products/services.');
+      return;
+    }
+
+    try {
+      // More robust data handling
+      let businesses = JSON.parse(localStorage.getItem('businesses')) || [];
+      
+      // Validate businesses is an array
+      if (!Array.isArray(businesses)) {
+        console.warn('Businesses was not an array, resetting...');
+        businesses = [];
+      }
+
+      let businessToHighlight = null;
+
+      if (currentEditingIndex !== null) {
+        // Editing existing business
+        businesses[currentEditingIndex] = { name, contact, category, location, productService, description };
+        businessToHighlight = businesses[currentEditingIndex];
+      } else {
+        // Adding new business
+        const newBusiness = { name, contact, category, location, productService, description };
+        businesses.push(newBusiness);
+        businessToHighlight = newBusiness;
+      }
+
+      // Save with error handling
+      localStorage.setItem('businesses', JSON.stringify(businesses));
+      backupToSessionStorage(); // Create backup
+      
+      // Verify save worked
+      const verifyBusinesses = JSON.parse(localStorage.getItem('businesses')) || [];
+      console.log('After save - Businesses in storage:', verifyBusinesses.length);
+
+      clearForm(); 
+      displayBusinesses(activeCategory, businessToHighlight); 
+      alert('Business added successfully!');
+      
+    } catch (error) {
+      console.error('Error saving business:', error);
+      alert('Error saving business. Please try again.');
+    }
+  });
+
+  cancelEditBtn.addEventListener('click', () => {
+    clearForm();
+    displayBusinesses(activeCategory);
+  });
+
+  function displayBusinesses(filterCategory = "All", highlightBusiness = null) {
+    const businesses = JSON.parse(localStorage.getItem('businesses')) || [];
+    container.innerHTML = ''; 
+
+    const listWithIndex = businesses.map((b, idx) => ({ b, idx }));
+    const byCategory = filterCategory === "All" ? listWithIndex : listWithIndex.filter(x => x.b.category === filterCategory);
+
+    if (byCategory.length === 0) {
+      const noBizMessage = document.createElement('li');
+      noBizMessage.className = 'no-businesses-message';
+      noBizMessage.textContent = 'No businesses found in this category. Be the first to add one!';
+      container.appendChild(noBizMessage);
+      return;
+    }
+
+    byCategory.forEach(({ b, idx }) => {
+      let phone = b.contact.replace(/\D/g, '');
+      if (phone.startsWith('0')) phone = phone.substring(1);
+      const contactLink = `<a href="https://wa.me/27${phone}" target="_blank">Chat on WhatsApp</a>`;
+
+      const li = document.createElement('li');
+      li.className = 'business-card';
+    
+      if (highlightBusiness && b === highlightBusiness) {
+        li.classList.add('highlight');
+
+        setTimeout(() => {
+          li.classList.remove('highlight');
+        }, 3000);
+      }
+
+      li.innerHTML = `
+        <div class="business-name">${b.name}</div>
+        <div class="business-category">Category: ${b.category}</div>
+        ${b.location ? `<div class="business-location">Location: ${b.location}</div>` : ''}
+        ${b.productService ? `<div class="business-products">Products/Services: ${b.productService}</div>` : ''}
+        ${b.description ? `<div class="business-description">${b.description}</div>` : ''}
+        <div class="business-contact">Contact: ${contactLink}</div>
+        ${adminMode ? `<div class="business-actions" style="margin-top:8px;">
+          <button class="edit-btn" data-index="${idx}" style="margin-right:6px;">Edit</button>
+          <button class="delete-btn" data-index="${idx}" style="background:#dc3545; color:#fff;">Delete</button>
+        </div>` : ''}
+      `;
+      container.appendChild(li);
+    });
+  }
+
+  container.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    if (target.classList.contains('edit-btn')) {
+      if (!adminMode) { 
+        alert('You need admin access to edit businesses.');
+        openAccessModal();
+        return;
+      }
+      const idx = parseInt(target.getAttribute('data-index') || '-1', 10);
+      if (Number.isNaN(idx) || idx < 0) return;
+
+      const businesses = JSON.parse(localStorage.getItem('businesses')) || [];
+      const b = businesses[idx];
+      if (!b) return;
+
+      
+      businessNameInput.value = b.name || '';
+      contactInfoInput.value = b.contact || '';
+      categorySelect.value = b.category || '';
+      locationInput.value = b.location || '';
+      productServiceInput.value = b.productService || ''; 
+      descriptionInput.value = b.description || '';
+      currentEditingIndex = idx;
+      addBtn.textContent = 'Save Changes';
+      cancelEditBtn.style.display = 'inline-block';
+      adminForm.style.display = 'block';
+      window.scrollTo({ top: adminForm.offsetTop - 20, behavior: 'smooth' });
+    }
+
+    if (target.classList.contains('delete-btn')) {
+      if (!adminMode) {
+        alert('You need admin access to delete businesses.');
+        openAccessModal();
+        return;
+      }
+      const idx = parseInt(target.getAttribute('data-index') || '-1', 10);
+      if (Number.isNaN(idx) || idx < 0) return;
+
+      if (!confirm('Are you sure you want to permanently delete this business listing?')) return;
+
+      const businesses = JSON.parse(localStorage.getItem('businesses')) || [];
+      businesses.splice(idx, 1);
+      localStorage.setItem('businesses', JSON.stringify(businesses));
+      backupToSessionStorage(); // Update backup
+      displayBusinesses(activeCategory);
+    }
+  });
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // DEBUG: Check if businesses exist in localStorage
+    console.log('Page loaded - checking localStorage...');
+    const businesses = JSON.parse(localStorage.getItem('businesses')) || [];
+    console.log('Businesses found:', businesses.length);
+    console.log('All businesses:', businesses);
+    
+    // Restore from backup if needed
+    restoreFromBackup();
+    
+    // Check storage health
+    setTimeout(checkStorageHealth, 1000);
+    
+    adminMode = false;
+    adminForm.style.display = 'none';
+    displayBusinesses(activeCategory);
+    highlightActiveButton();
+  });
+</script>
+
+</body>
+</html>

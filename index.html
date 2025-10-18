@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>Welcome to BizHub</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    
+      background: linear-gradient(to bottom, black, #A00000, grey); 
+    
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .logo {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-align: center;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff, #ffcccc, #ff0000, #dddddd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      animation: fadeUp 900ms ease forwards 200ms;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      opacity: 0;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+      animation: fadeIn 900ms ease forwards 600ms;
+      color: #fff;
+      text-align: center;
+    }
+
+    .pulse {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.15);
+      position: relative;
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+      animation: pulse 1500ms ease-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pulse::after {
+      content: '›';
+      font-size: 40px;
+      line-height: 1;
+      transform: translateX(2px);
+      color: #ffffff;
+      opacity: 0.9;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeIn { to { opacity: 0.9; } }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35); }
+      70% { box-shadow: 0 0 0 26px rgba(255, 255, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+
+    .skip {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .skip:hover { background: rgba(255, 255, 255, 0.25); }
+  </style>
+
+  <script>
+    setTimeout(function() { window.location.href = 'public.html'; }, 3200);
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="2; url=public.html"/>
+  </noscript>
+  <meta http-equiv="refresh" content="6; url=public.html"/>
+</head>
+
+<body>
+  <div class="logo">Welcome to Biz ShoutOut</div>
+  <div class="subtitle">Connecting customers with great local businesses</div>
+  <div class="pulse" aria-hidden="true"></div>
+  <a class="skip" href="public.html">Skip</a>
+</body>
+</html>
